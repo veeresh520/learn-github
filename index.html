@@ -62,6 +62,11 @@ main::before{content:"";position:absolute;left:31px;top:0;bottom:60px;width:2px;
 .box:has(pre)::before{counter-increment:cmd;content:counter(cmd);position:absolute;left:-43px;top:14px;width:32px;height:32px;line-height:32px;border-radius:50%;background:#238636;color:#fff;text-align:center;font-weight:900;font-size:14px}
 @media(max-width:500px){main{padding-left:48px}main::before{left:23px}.box:has(pre)::before{left:-40px;width:30px;height:30px;line-height:30px}}
 </style>
+<style>
+main{padding-left:76px}
+.box:has(pre)::before{left:-69px;width:48px;height:48px;line-height:48px;font-size:21px}
+@media(max-width:500px){main{padding-left:52px}main::before{left:21px}.box:has(pre)::before{left:-51px;width:40px;height:40px;line-height:40px;font-size:17px}}
+</style>
 </head>
 <body>
 <main>
