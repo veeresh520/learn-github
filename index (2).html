@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git Bash From Scratch</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff5f9 radial-gradient(#ffd6e7 2px,transparent 2px) 0 0/26px 26px;color:#4a3b52;font:17px/1.65 Nunito,ui-rounded,system-ui,sans-serif}
+main{max-width:700px;margin:auto;padding:24px 16px 60px}
+h1{background:#fff;border:3px solid #ffb3d1;border-radius:28px;padding:18px;text-align:center;color:#c02672;font-size:30px;line-height:1.25;box-shadow:0 6px 0 #ffd6e7}
+h2{margin:36px 0 14px;font-size:20px;line-height:1.35;background:#e9ddff;color:#4c2a85;border-radius:22px;padding:10px 18px}
+.box{background:#fff;border:2px solid #ffd6e7;border-radius:24px;padding:16px;margin:16px 0;box-shadow:0 5px 0 #ffe3ef}
+.box>p{margin:0}.box>p+pre,pre+button+p{margin-top:12px}
+pre{background:#eaf6ff;color:#23406b;border:2px dashed #9fd0f5;border-radius:16px;padding:12px;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;max-height:260px;overflow:auto}
+button{width:100%;padding:12px;font:900 17px Nunito,ui-rounded,system-ui,sans-serif;border:0;border-radius:99px;background:#c02672;color:#fff;box-shadow:0 4px 0 #86154d;cursor:pointer}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #86154d}
+button.done{background:#1f7a55;box-shadow:0 4px 0 #11503a}
+kbd{background:#fff0b8;border-radius:8px;padding:1px 8px}
+a{color:#7b3fc4}
+  .box>pre+button+p{margin-top:16px}
+  .box{transition:opacity .3s,filter .3s}
+  .box.used{opacity:.55;filter:grayscale(.7)}
+  .box.used::after{content:"Done";display:block;text-align:right;font-weight:900;margin-top:8px}
+</style>
+<style>
+body{background:#fff;color:#111}
+h1{background:#fff;color:#000;border-color:#000;box-shadow:none}
+h2{background:#000;color:#fff;border-radius:12px}
+.box{background:#fff;border:2px solid #000;border-radius:14px;box-shadow:none}
+pre{background:#f2f2f2;color:#000;border:1px solid #999;border-radius:10px}
+button,button.done{background:#000;color:#fff;box-shadow:none;border-radius:10px}
+button:active{box-shadow:none}
+kbd{background:#eee;border:1px solid #777}
+a{color:#000}
+</style>
+<style>
+:root{color-scheme:dark}
+body{background:#000;color:#eee}
+h1{background:#000;color:#fff;border-color:#fff}
+h2{background:#fff;color:#000}
+.box{background:#111;border-color:#555}
+pre{background:#1f1f1f;color:#fff;border-color:#555}
+button,button.done{background:#fff;color:#000}
+kbd{background:#2a2a2a;color:#fff;border-color:#777}
+a{color:#fff}
+</style>
+<style>
+body{background:#0d1117;color:#e6edf3}
+h1{background:#161b22;color:#58a6ff;border-color:#30363d}
+h2{background:none;color:#58a6ff;border-bottom:1px solid #30363d;border-radius:0;padding-left:0}
+.box{background:#161b22;border:1px solid #30363d}
+pre{background:#010409;color:#e6edf3;border:1px solid #30363d}
+button,button.done{background:#238636;color:#fff}
+kbd{background:#21262d;color:#e6edf3;border-color:#484f58}
+a{color:#58a6ff}
+</style>
+</head>
+<body>
+<main>
+<h1>Git Bash From Scratch</h1>
+<p>Follow the steps in order. Press <b>COPY</b>, then paste in Git Bash with <kbd>Shift</kbd> + <kbd>Insert</kbd> (or right click → Paste) and press <kbd>Enter</kbd>.</p>
+
+<h2>Start here: remove the old account (college PC)</h2>
+<div class="box"><p>Open <b>Git Bash</b> from the Start menu (if it is not installed, do step 0 first). Remove the old name. No message is normal.</p><pre>git config --global --unset-all user.name</pre></div>
+<div class="box"><p>Remove the old email</p><pre>git config --global --unset-all user.email</pre></div>
+<div class="box"><p>See which GitHub accounts are saved</p><pre>git credential-manager github list</pre></div>
+<div class="box"><p>Log out each name shown. Change <b>OLD-USERNAME</b> to that name.</p><pre>git credential-manager github logout OLD-USERNAME</pre></div>
+<div class="box"><p>Also remove the saved password. An error here usually means nothing was saved.</p><pre>cmdkey //delete:git:https://github.com</pre></div>
+<div class="box"><p>Last: open <a href="https://github.com/logout" target="_blank">github.com/logout</a> in the browser and sign out. Then sign in with your own account.</p></div>
+
+<h2>0. Install and open</h2>
+<div class="box">
+  <p>Download Git from <a href="https://git-scm.com/downloads" target="_blank">git-scm.com/downloads</a> and keep pressing Next. Then open the Start menu, type <b>Git Bash</b> and open it. Also create a free account on <a href="https://github.com" target="_blank">github.com</a>.</p>
+</div>
+<div class="box"><p>Check that Git is installed</p><pre>git --version</pre></div>
+
+<h2>1. Basic commands</h2>
+<div class="box"><p><b>pwd</b>: where am I?</p><pre>pwd</pre></div>
+<div class="box"><p><b>ls</b>: show files here</p><pre>ls</pre></div>
+<div class="box"><p><b>cd</b>: go to Desktop</p><pre>cd ~/Desktop</pre></div>
+<div class="box"><p><b>mkdir</b>: make a new folder</p><pre>mkdir git-lab</pre></div>
+<div class="box"><p>Go inside that folder</p><pre>cd git-lab</pre></div>
+
+<h2>2. Make your About Me page</h2>
+<div class="box"><p>Create the file</p><pre>touch index.html</pre></div>
+<div class="box"><p>Open it in Notepad</p><pre>notepad index.html</pre></div>
+<div class="box"><p>Copy this code, paste it in Notepad with <kbd>Ctrl</kbd>+<kbd>V</kbd>, then save with <kbd>Ctrl</kbd>+<kbd>S</kbd></p>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta charset="UTF-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;title&gt;About Me&lt;/title&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet"&gt;
+&lt;style&gt;
+  * { box-sizing:border-box; margin:0; }
+  body { min-height:100vh; padding:64px 20px 24px; display:flex; align-items:center; justify-content:center;
+         text-align:center; font-family:"Poppins", sans-serif; color:#3d3a55; background:linear-gradient(135deg,#6a5af9,#f857a6); }
+  .card { background:white; width:100%; max-width:420px; padding:0 24px 32px; border-radius:28px; box-shadow:0 20px 50px #2d1b6955; transition:transform .3s; }
+  .card:hover { transform:translateY(-10px); }
+  .face { width:104px; height:104px; margin:-52px auto 14px; border-radius:50%; background:#fff1f8; border:6px solid white; box-shadow:0 6px 18px #6a5af944; font-size:52px; line-height:92px; }
+  h1 { color:#4b3bd1; font-size:28px; }
+  .sub { color:#77738f; font-size:15px; }
+  .intro { margin:16px 0; }
+  .skills span { display:inline-block; margin:4px; padding:5px 14px; border-radius:99px; background:#eeebff; color:#4b3bd1; font-size:14px; font-weight:600; }
+  .info { margin:20px 0; padding:14px 16px; border-radius:16px; background:#f8f7fd; text-align:left; font-size:15px; line-height:2; }
+  .btn { display:block; padding:14px; border-radius:99px; background:linear-gradient(90deg,#5a48e8,#d6338a); color:white; font-weight:600; text-decoration:none; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="card"&gt;
+    &lt;div class="face"&gt;👨‍💻&lt;/div&gt;
+    &lt;!-- EDIT: Your name --&gt;
+    &lt;h1&gt;Hi, I am Viresh&lt;/h1&gt;
+    &lt;!-- EDIT: Your course and college --&gt;
+    &lt;p class="sub"&gt;CSE Student, RYMEC Ballari&lt;/p&gt;
+    &lt;!-- EDIT: Your bio --&gt;
+    &lt;p class="intro"&gt;I am learning Git and GitHub 🚀&lt;/p&gt;
+    &lt;!-- EDIT: Your skills: one span for each --&gt;
+    &lt;div class="skills"&gt;&lt;span&gt;HTML&lt;/span&gt;&lt;span&gt;CSS&lt;/span&gt;&lt;span&gt;Git&lt;/span&gt;&lt;span&gt;GitHub&lt;/span&gt;&lt;/div&gt;
+    &lt;!-- EDIT: Your hobby and dream --&gt;
+    &lt;div class="info"&gt;
+      &lt;p&gt;💻 &lt;b&gt;Hobby:&lt;/b&gt; coding&lt;/p&gt;
+      &lt;p&gt;🌟 &lt;b&gt;Dream:&lt;/b&gt; to build useful things&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;!-- EDIT: Put your GitHub username in the link --&gt;
+    &lt;a class="btn" href="https://github.com/YOUR-USERNAME" target="_blank"&gt;My GitHub&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+<div class="box"><p>See your page in the browser</p><pre>start index.html</pre></div>
+
+<h2>3. Tell Git who you are (only once)</h2>
+<div class="box"><p>Change the words inside the quotes to your name</p><pre>git config --global user.name "Your Name"</pre></div>
+<div class="box"><p>Use the email of your GitHub account</p><pre>git config --global user.email "you@example.com"</pre></div>
+
+<h2>4. Save your work with Git</h2>
+<div class="box"><p>Start Git in this folder</p><pre>git init</pre></div>
+<div class="box"><p>Select all files</p><pre>git add .</pre></div>
+<div class="box"><p>Save a snapshot</p><pre>git commit -m "My first website"</pre></div>
+<div class="box"><p>Name the branch main</p><pre>git branch -M main</pre></div>
+
+<h2>5. Push it to GitHub</h2>
+<div class="box"><p>On github.com press <b>+</b> → <b>New repository</b>. Name it <b>git-lab</b>, keep it <b>Public</b>, do not add a README, and press Create.</p></div>
+<div class="box"><p>Change <b>YOUR-USERNAME</b> to your GitHub username</p><pre>git remote add origin https://github.com/YOUR-USERNAME/git-lab.git</pre></div>
+<div class="box"><p>Upload. If a sign-in window opens, sign in to your own GitHub.</p><pre>git push -u origin main</pre></div>
+
+<h2>6. Make it live</h2>
+<div class="box"><p>In your repository: <b>Settings</b> → <b>Pages</b> → Source: <b>Deploy from a branch</b> → Branch: <b>main</b> and <b>/ (root)</b> → <b>Save</b>. Wait a few minutes, then open:</p>
+<pre>https://YOUR-USERNAME.github.io/git-lab/</pre></div>
+
+<h2>7. Make it yours</h2>
+<div class="box"><p>Open Git Bash again and go to your folder</p><pre>cd ~/Desktop/git-lab</pre></div>
+<div class="box"><p>Open your page. Change the text below each <b>EDIT</b> note: name, college, bio, skills, hobby, dream and GitHub username. Save with <kbd>Ctrl</kbd>+<kbd>S</kbd>.</p><pre>notepad index.html</pre></div>
+<div class="box"><p>Check it in your browser before pushing</p><pre>start index.html</pre></div>
+<div class="box"><p>Push your changes</p><pre>git add index.html
+git commit -m "Added my own details"
+git push</pre></div>
+<div class="box"><p>Wait a few minutes, then refresh your live page.</p></div>
+
+<h2>8. Practice: touch, echo, cat</h2>
+<div class="box"><p><b>touch</b>: make an empty file</p><pre>touch notes.txt</pre></div>
+<div class="box"><p><b>echo</b>: write text into the file (<b>&gt;</b> replaces everything)</p><pre>echo "Hello, I am learning Git Bash" > notes.txt</pre></div>
+<div class="box"><p><b>&gt;&gt;</b> adds a new line at the end</p><pre>echo "This is my second line" >> notes.txt</pre></div>
+<div class="box"><p><b>cat</b>: read the file</p><pre>cat notes.txt</pre></div>
+
+<h2>9. Practice: nano</h2>
+<div class="box"><p>Open the file in nano</p><pre>nano notes.txt</pre>
+<p>Type something. Save: <kbd>Ctrl</kbd>+<kbd>O</kbd> then <kbd>Enter</kbd>. Exit: <kbd>Ctrl</kbd>+<kbd>X</kbd>.</p></div>
+
+<h2>10. Practice: vim</h2>
+<div class="box"><p>Open the file in vim</p><pre>vim notes.txt</pre>
+<p>Press <kbd>i</kbd> to start typing. Press <kbd>Esc</kbd> when done. Type <b>:wq</b> and <kbd>Enter</kbd> to save and exit. Type <b>:q!</b> to exit without saving.</p></div>
+<div class="box"><p><b>rm</b>: delete the practice file (it does not go to Recycle Bin)</p><pre>rm notes.txt</pre></div>
+
+<h2>Before you leave: remove your account</h2>
+<div class="box"><p>Remove your name</p><pre>git config --global --unset-all user.name</pre></div>
+<div class="box"><p>Remove your email</p><pre>git config --global --unset-all user.email</pre></div>
+<div class="box"><p>Log out of GitHub in Git. Change <b>YOUR-USERNAME</b> to yours.</p><pre>git credential-manager github logout YOUR-USERNAME</pre></div>
+<div class="box"><p>Remove the saved password. An error here usually means nothing was saved.</p><pre>cmdkey //delete:git:https://github.com</pre></div>
+<div class="box"><p>Check: your username should not appear now</p><pre>git credential-manager github list</pre></div>
+<div class="box"><p>Delete your folder from this PC, only after your last <b>git push</b> worked</p><pre>cd ~/Desktop
+rm -rf git-lab</pre></div>
+<div class="box"><p>Last: sign out at <a href="https://github.com/logout" target="_blank">github.com/logout</a> in the browser.</p></div>
+</main>
+<script>
+document.querySelectorAll('pre').forEach(pre => {
+  const b = document.createElement('button');
+  b.textContent = 'COPY';
+  pre.after(b);
+  b.onclick = async () => {
+    const text = pre.textContent;
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const t = document.createElement('textarea');
+      t.value = text; document.body.appendChild(t); t.select();
+      document.execCommand('copy'); t.remove();
+    }
+    b.textContent = 'COPIED'; b.classList.add('done');
+    setTimeout(() => { b.textContent = 'COPY'; b.classList.remove('done'); }, 1500);
+  };
+});
+</script>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');
+  if(b&&b.closest('.box'))b.closest('.box').classList.add('used');
+},true);
+</script>
+</body>
+</html>
