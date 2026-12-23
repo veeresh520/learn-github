@@ -55,6 +55,13 @@ button,button.done{background:#238636;color:#fff}
 kbd{background:#21262d;color:#e6edf3;border-color:#484f58}
 a{color:#58a6ff}
 </style>
+<style>
+main{position:relative;padding-left:58px;counter-reset:cmd}
+main::before{content:"";position:absolute;left:31px;top:0;bottom:60px;width:2px;background:#30363d}
+.box{position:relative}
+.box:has(pre)::before{counter-increment:cmd;content:counter(cmd);position:absolute;left:-43px;top:14px;width:32px;height:32px;line-height:32px;border-radius:50%;background:#238636;color:#fff;text-align:center;font-weight:900;font-size:14px}
+@media(max-width:500px){main{padding-left:48px}main::before{left:23px}.box:has(pre)::before{left:-40px;width:30px;height:30px;line-height:30px}}
+</style>
 </head>
 <body>
 <main>
