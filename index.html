@@ -94,54 +94,10 @@ main{padding-left:76px}
 <div class="box"><p><b>mkdir</b>: make a new folder</p><pre>mkdir git-lab</pre></div>
 <div class="box"><p>Go inside that folder</p><pre>cd git-lab</pre></div>
 
-<h2>2. Make your About Me page</h2>
-<div class="box"><p>Create the file</p><pre>touch index.html</pre></div>
-<div class="box"><p>Open it in Notepad</p><pre>notepad index.html</pre></div>
-<div class="box"><p>Copy this code, paste it in Notepad with <kbd>Ctrl</kbd>+<kbd>V</kbd>, then save with <kbd>Ctrl</kbd>+<kbd>S</kbd></p>
-<pre>&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;head&gt;
-&lt;meta charset="UTF-8"&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-&lt;title&gt;About Me&lt;/title&gt;
-&lt;link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet"&gt;
-&lt;style&gt;
-  * { box-sizing:border-box; margin:0; }
-  body { min-height:100vh; padding:64px 20px 24px; display:flex; align-items:center; justify-content:center;
-         text-align:center; font-family:"Poppins", sans-serif; color:#3d3a55; background:linear-gradient(135deg,#6a5af9,#f857a6); }
-  .card { background:white; width:100%; max-width:420px; padding:0 24px 32px; border-radius:28px; box-shadow:0 20px 50px #2d1b6955; transition:transform .3s; }
-  .card:hover { transform:translateY(-10px); }
-  .face { width:104px; height:104px; margin:-52px auto 14px; border-radius:50%; background:#fff1f8; border:6px solid white; box-shadow:0 6px 18px #6a5af944; font-size:52px; line-height:92px; }
-  h1 { color:#4b3bd1; font-size:28px; }
-  .sub { color:#77738f; font-size:15px; }
-  .intro { margin:16px 0; }
-  .skills span { display:inline-block; margin:4px; padding:5px 14px; border-radius:99px; background:#eeebff; color:#4b3bd1; font-size:14px; font-weight:600; }
-  .info { margin:20px 0; padding:14px 16px; border-radius:16px; background:#f8f7fd; text-align:left; font-size:15px; line-height:2; }
-  .btn { display:block; padding:14px; border-radius:99px; background:linear-gradient(90deg,#5a48e8,#d6338a); color:white; font-weight:600; text-decoration:none; }
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;div class="card"&gt;
-    &lt;div class="face"&gt;👨‍💻&lt;/div&gt;
-    &lt;!-- EDIT: Your name --&gt;
-    &lt;h1&gt;Hi, I am Viresh&lt;/h1&gt;
-    &lt;!-- EDIT: Your course and college --&gt;
-    &lt;p class="sub"&gt;CSE Student, RYMEC Ballari&lt;/p&gt;
-    &lt;!-- EDIT: Your bio --&gt;
-    &lt;p class="intro"&gt;I am learning Git and GitHub 🚀&lt;/p&gt;
-    &lt;!-- EDIT: Your skills: one span for each --&gt;
-    &lt;div class="skills"&gt;&lt;span&gt;HTML&lt;/span&gt;&lt;span&gt;CSS&lt;/span&gt;&lt;span&gt;Git&lt;/span&gt;&lt;span&gt;GitHub&lt;/span&gt;&lt;/div&gt;
-    &lt;!-- EDIT: Your hobby and dream --&gt;
-    &lt;div class="info"&gt;
-      &lt;p&gt;💻 &lt;b&gt;Hobby:&lt;/b&gt; coding&lt;/p&gt;
-      &lt;p&gt;🌟 &lt;b&gt;Dream:&lt;/b&gt; to build useful things&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;!-- EDIT: Put your GitHub username in the link --&gt;
-    &lt;a class="btn" href="https://github.com/YOUR-USERNAME" target="_blank"&gt;My GitHub&lt;/a&gt;
-  &lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;</pre></div>
-<div class="box"><p>See your page in the browser</p><pre>start index.html</pre></div>
+<h2>2. Add the website files</h2>
+<div class="box"><p>Download <b>about-viresh.zip</b> and keep it in your <b>Downloads</b> folder. Then unzip it into your git-lab folder.</p><pre>unzip -o ~/Downloads/about-viresh.zip</pre></div>
+<div class="box"><p>Check the files. You should see index.html, style.css, script.js, avatar.jpg and desk.jpg.</p><pre>ls</pre></div>
+<div class="box"><p>See the page in your browser</p><pre>start index.html</pre></div>
 
 <h2>3. Tell Git who you are (only once)</h2>
 <div class="box"><p>Change the words inside the quotes to your name</p><pre>git config --global user.name "Your Name"</pre></div>
@@ -164,9 +120,9 @@ main{padding-left:76px}
 
 <h2>7. Make it yours</h2>
 <div class="box"><p>Open Git Bash again and go to your folder</p><pre>cd ~/Desktop/git-lab</pre></div>
-<div class="box"><p>Open your page. Change the text below each <b>EDIT</b> note: name, college, bio, skills, hobby, dream and GitHub username. Save with <kbd>Ctrl</kbd>+<kbd>S</kbd>.</p><pre>notepad index.html</pre></div>
+<div class="box"><p>Open your page. Change the name, college, bio, skills, goals and links to your own. Save with <kbd>Ctrl</kbd>+<kbd>S</kbd>.</p><pre>notepad index.html</pre></div>
 <div class="box"><p>Check it in your browser before pushing</p><pre>start index.html</pre></div>
-<div class="box"><p>Push your changes</p><pre>git add index.html
+<div class="box"><p>Push your changes</p><pre>git add .
 git commit -m "Added my own details"
 git push</pre></div>
 <div class="box"><p>Wait a few minutes, then refresh your live page.</p></div>
