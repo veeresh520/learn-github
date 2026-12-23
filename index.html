@@ -90,7 +90,8 @@ main{padding-left:76px}
 <h2>1. Basic commands</h2>
 <div class="box"><p><b>pwd</b>: where am I?</p><pre>pwd</pre></div>
 <div class="box"><p><b>ls</b>: show files here</p><pre>ls</pre></div>
-<div class="box"><p><b>cd</b>: go to Desktop</p><pre>cd ~/Desktop</pre></div>
+<div class="box"><p><b>Option A (try first, OneDrive Desktop):</b> go to Desktop</p><pre>cd ~/OneDrive/Desktop</pre></div>
+<div class="box"><p><b>Option B (only if A shows an error):</b> go to Desktop</p><pre>cd ~/Desktop</pre></div>
 <div class="box"><p><b>mkdir</b>: make a new folder</p><pre>mkdir git-lab</pre></div>
 <div class="box"><p>Go inside that folder</p><pre>cd git-lab</pre></div>
 
@@ -119,7 +120,8 @@ main{padding-left:76px}
 <pre>https://YOUR-USERNAME.github.io/git-lab/</pre></div>
 
 <h2>7. Make it yours</h2>
-<div class="box"><p>Open Git Bash again and go to your folder</p><pre>cd ~/Desktop/git-lab</pre></div>
+<div class="box"><p><b>Option A (try first, OneDrive Desktop):</b> go to your folder</p><pre>cd ~/OneDrive/Desktop/git-lab</pre></div>
+<div class="box"><p><b>Option B (only if A shows an error):</b> go to your folder</p><pre>cd ~/Desktop/git-lab</pre></div>
 <div class="box"><p>Open your page. Change the name, college, bio, skills, goals and links to your own. Save with <kbd>Ctrl</kbd>+<kbd>S</kbd>.</p><pre>notepad index.html</pre></div>
 <div class="box"><p>Check it in your browser before pushing</p><pre>start index.html</pre></div>
 <div class="box"><p>Push your changes</p><pre>git add .
@@ -148,8 +150,8 @@ git push</pre></div>
 <div class="box"><p>Log out of GitHub in Git. Change <b>YOUR-USERNAME</b> to yours.</p><pre>git credential-manager github logout YOUR-USERNAME</pre></div>
 <div class="box"><p>Remove the saved password. An error here usually means nothing was saved.</p><pre>cmdkey //delete:git:https://github.com</pre></div>
 <div class="box"><p>Check: your username should not appear now</p><pre>git credential-manager github list</pre></div>
-<div class="box"><p>Delete your folder from this PC, only after your last <b>git push</b> worked</p><pre>cd ~/Desktop
-rm -rf git-lab</pre></div>
+<div class="box"><p><b>Option A (try first, OneDrive Desktop):</b> delete your folder, only after your last <b>git push</b> worked</p><pre>cd ~/OneDrive/Desktop &amp;&amp; rm -rf git-lab</pre></div>
+<div class="box"><p><b>Option B (only if A shows an error):</b> delete your folder, only after your last <b>git push</b> worked</p><pre>cd ~/Desktop &amp;&amp; rm -rf git-lab</pre></div>
 <div class="box"><p>Last: sign out at <a href="https://github.com/logout" target="_blank">github.com/logout</a> in the browser.</p></div>
 </main>
 <script>
